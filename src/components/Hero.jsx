@@ -14,6 +14,7 @@ const Hero = () => {
     heroSplit.chars.forEach((char) => char.classList.add("text-gradient"));
 
     gsap.from(heroSplit.chars, {
+      opacity: 0,
       yPercent: 100,
       duration: 1.8,
       ease: "expo.out",

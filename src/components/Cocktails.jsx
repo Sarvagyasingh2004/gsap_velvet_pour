@@ -2,6 +2,7 @@ import React from "react";
 import { cocktailLists, mockTailLists } from "../../constants";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { SplitText } from "gsap/all";
 
 const Cocktails = () => {
   useGSAP(() => {
@@ -9,18 +10,42 @@ const Cocktails = () => {
       scrollTrigger: {
         trigger: "#cocktails",
         start: "top 30%",
-        end: "bottomgit r  80%",
+        end: "bottom 80%",
         scrub: true,
       },
     });
-    parallaxTimeline
-      .from("#c-left-leaf", {
-        x: -100,
-        y: 100,
+    parallaxTimeline.from("#c-left-leaf", {
+      x: -100,
+      y: 100,
+    });
+    parallaxTimeline.from("#c-right-leaf", {
+      x: 100,
+      y: 100,
+    });
+
+    const drinksSplit = new SplitText(".line", { type: "lines" });
+    // gsap.from(drinksSplit.lines, {
+    //   opacity: 0,
+    //   yPercent: 100,
+    //   duration: 1.8,
+    //   ease: "expo.out",
+    //   stagger: 0.06,
+    // });
+
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: ".line",
+          start: "top 80%",
+          //   end: "bottom top",
+          scrub: true,
+        },
       })
-      .from("#c-right-leaf", {
-        x: 100,
-        y: 100,
+      .from(drinksSplit.lines, {
+        opacity: 0,
+        yPercent: 100,
+        duration: 1.8,
+        ease: "expo.out",
       });
   });
   return (
@@ -37,10 +62,10 @@ const Cocktails = () => {
       />
       <div className="list">
         <div className="popular">
-          <h2>Most Popular Cocktails : </h2>
+          <h2 className="line">Most Popular Cocktails : </h2>
           <ul>
             {cocktailLists.map(({ name, country, detail, price }) => (
-              <li key={name}>
+              <li key={name} className="line">
                 <div className="md:me-28">
                   <h3>{name}</h3>
                   <p>
@@ -53,10 +78,10 @@ const Cocktails = () => {
           </ul>
         </div>
         <div className="loved">
-          <h2>Most Popular Cocktails : </h2>
+          <h2 className="line">Most Popular Cocktails : </h2>
           <ul>
             {mockTailLists.map(({ name, country, detail, price }) => (
-              <li key={name}>
+              <li key={name} className="line">
                 <div className="me-28">
                   <h3>{name}</h3>
                   <p>
