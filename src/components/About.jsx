@@ -29,7 +29,7 @@ const About = () => {
         },
         "-=0.5"
       );
-  }, []);
+  });
   return (
     <div id="about">
       <div className="mb-16 md:px-0 px-5">
