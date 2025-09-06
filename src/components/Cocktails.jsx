@@ -1,16 +1,22 @@
-import React from "react";
+import React, { useRef } from "react";
 import { cocktailLists, mockTailLists } from "../../constants";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { SplitText } from "gsap/all";
+import { useMediaQuery } from "react-responsive";
 
 const Cocktails = () => {
+  const cocktailsItemsRef = useRef(null);
+  const mocktailsItemsRef = useRef(null);
+  const isMobile = useMediaQuery({ maxWidth: 767 });
   useGSAP(() => {
+    const startValue = isMobile ? "top 40%" : "top 30%";
+    const endValue = isMobile ? "bottom 80%" : "bottom 80%";
     const parallaxTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: "#cocktails",
-        start: "top 30%",
-        end: "bottom 80%",
+        start: startValue,
+        end: endValue,
         scrub: true,
       },
     });
@@ -23,21 +29,12 @@ const Cocktails = () => {
       y: 100,
     });
 
-    const drinksSplit = new SplitText(".line", { type: "lines" });
-    // gsap.from(drinksSplit.lines, {
-    //   opacity: 0,
-    //   yPercent: 100,
-    //   duration: 1.8,
-    //   ease: "expo.out",
-    //   stagger: 0.06,
-    // });
-
+    const drinksSplit = new SplitText(".effect", { type: "lines" });
     gsap
       .timeline({
         scrollTrigger: {
-          trigger: ".line",
+          trigger: ".effect",
           start: "top 80%",
-          //   end: "bottom top",
           scrub: true,
         },
       })
@@ -47,25 +44,61 @@ const Cocktails = () => {
         duration: 1.8,
         ease: "expo.out",
       });
+
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: cocktailsItemsRef.current,
+          start: "top 110%",
+          scrub: true,
+        },
+      })
+      .from(cocktailsItemsRef.current.querySelectorAll("li"), {
+        opacity: 0,
+        yPercent: 100,
+        duration: 1.8,
+        ease: "expo.out",
+        stagger: 0.2,
+        delay: 0.5,
+      });
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: mocktailsItemsRef.current,
+          start: "top 110%",
+          scrub: true,
+        },
+      })
+      .from(mocktailsItemsRef.current.querySelectorAll("li"), {
+        opacity: 0,
+        yPercent: 100,
+        duration: 1.8,
+        ease: "expo.out",
+        stagger: 0.2,
+        delay: 0.5,
+      });
   });
   return (
     <section id="cocktails" className="noisy">
       <img
         src="/images/cocktail-left-leaf.png"
-        alt="left-leaf"
+        alt="l-leaf"
         id="c-left-leaf"
+        className="z-10"
       />
       <img
         src="/images/cocktail-right-leaf.png"
-        alt="right-leaf"
+        alt="r-leaf"
         id="c-right-leaf"
       />
+
       <div className="list">
         <div className="popular">
-          <h2 className="line">Most Popular Cocktails : </h2>
-          <ul>
+          <h2 className="effect">Most popular cocktails:</h2>
+
+          <ul ref={cocktailsItemsRef}>
             {cocktailLists.map(({ name, country, detail, price }) => (
-              <li key={name} className="line">
+              <li key={name}>
                 <div className="md:me-28">
                   <h3>{name}</h3>
                   <p>
@@ -77,11 +110,13 @@ const Cocktails = () => {
             ))}
           </ul>
         </div>
+
         <div className="loved">
-          <h2 className="line">Most Popular Cocktails : </h2>
-          <ul>
+          <h2 className="effect">Most loved mocktails:</h2>
+
+          <ul ref={mocktailsItemsRef}>
             {mockTailLists.map(({ name, country, detail, price }) => (
-              <li key={name} className="line">
+              <li key={name}>
                 <div className="me-28">
                   <h3>{name}</h3>
                   <p>
