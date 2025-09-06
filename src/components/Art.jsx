@@ -28,7 +28,7 @@ const Art = () => {
         duration: 1,
         ease: "power1.inOut ",
       })
-      .to("#masked-content", { opacity: 1, duration: 1, ease: "power1.inOut" });
+      .to(".masked-content", { opacity: 1, duration: 1, ease: "power1.inOut" });
   });
   return (
     <div id="art">
@@ -65,7 +65,7 @@ const Art = () => {
 
         <div className="masked-container ">
           <h2 className="will-fade">Sip-Worthy Perfection</h2>
-          <div id="masked-content">
+          <div className="masked-content relative bottom-1">
             <h3>Made with Craft, Poured with Passion</h3>
             <p>
               This isn’t just a drink. It’s a carefully crafted moment made just
